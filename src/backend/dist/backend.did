@@ -1,0 +1,165 @@
+type VendorId = text;
+type Vendor = 
+ record {
+   active: bool;
+   category: text;
+   description: text;
+   id: VendorId;
+   isSample: bool;
+   location: Location;
+   name: text;
+ };
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type Result__1 = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type Result_2 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result_1 = 
+ variant {
+   err: OnboardingError;
+   ok: Profile;
+ };
+type Result = 
+ variant {
+   err: OnboardingError;
+   ok: ChallengeReceipt;
+ };
+type Profile = 
+ record {
+   email: text;
+   name: text;
+   phone: opt text;
+   verifiedAt: Timestamp;
+ };
+type OnboardingStatus = 
+ variant {
+   newUser;
+   pending: ChallengeReceipt;
+   signedOut;
+   verified: Profile;
+ };
+type OnboardingError = 
+ variant {
+   anonymous;
+   emailInUse;
+   expiredCode;
+   incorrectCode;
+   invalidEmail;
+   invalidName;
+   invalidPhone;
+   noPendingCode;
+   resendTooSoon: Timestamp;
+   sendFailed: text;
+   tooManyAttempts;
+ };
+type Location = 
+ record {
+   latitudeE6: CoordinateE6;
+   longitudeE6: CoordinateE6;
+ };
+type HunterState = 
+ record {
+   favoriteIds: vec VendorId;
+   recentIds: vec VendorId;
+   routeIds: vec VendorId;
+ };
+type Error = 
+ variant {
+   AmbiguousAttribute: record {
+                         field: text;
+                         sources: vec text;
+                       };
+   FrontendOriginMismatch: record {
+                             expected: vec text;
+                             got: text;
+                           };
+   FrontendOriginsNotConfigured;
+   MalformedCandid;
+   MissingField: text;
+   MixedSsoSources: record {
+                      otherKeys: vec text;
+                      ssoKeys: vec text;
+                    };
+   NoAttributes;
+   Stale: record {ageNs: nat;};
+   UnknownNonce;
+   UntrustedSsoSource: record {domain: text;};
+ };
+type DeliveryChannel = 
+ variant {
+   email;
+   sms;
+ };
+type CoordinateE6 = int;
+type ChallengeReceipt = 
+ record {
+   channel: DeliveryChannel;
+   email: text;
+   nextResendAt: Timestamp;
+   phone: opt text;
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+type CategoryPopularity = 
+ record {
+   activeListings: nat;
+   category: text;
+ };
+service : {
+  _caffeineEmailConfirmVerification: (token: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  _initialize_access_control: () -> ();
+  _internet_identity_sign_in_finish: () -> (Result_2);
+  _internet_identity_sign_in_start: () -> (blob);
+  addMyRouteStop: (id: text) -> (HunterState);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  beginEmailVerification: (name: text, email: text, phone: opt text, channel:
+   DeliveryChannel) -> (Result);
+  confirmEmailCode: (code: text) -> (Result_1);
+  execute: (qJson: text) -> (Result__1) query;
+  getApiDoc: () -> (text) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getLocalCategories: (center: Location, radiusMeters: nat) ->
+   (vec CategoryPopularity) query;
+  getMyHunterState: () -> (HunterState) query;
+  getOnboardingStatus: () -> (OnboardingStatus) query;
+  getVendorDetails: (id: text) -> (opt Vendor) query;
+  isCallerAdmin: () -> (bool) query;
+  isTwilioConfigured: () -> (bool) query;
+  listNearbyVendors: (center: Location, radiusMeters: nat) ->
+   (vec Vendor) query;
+  recordMyVendorView: (id: text) -> (HunterState);
+  removeMyRouteStop: (id: text) -> (HunterState);
+  resendEmailCode: () -> (Result);
+  schema: () -> (text) query;
+  setMyFavorite: (id: text, saved: bool) -> (HunterState);
+  setTwilioConfig: (accountSid: text, keySid: text, keySecret: text,
+   fromNumber: text) -> ();
+}

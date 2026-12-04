@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Fraunces";
+    --font-body: "General Sans";
+    --font-mono: ui-monospace, SFMono-Regular, monospace;
+    --radius: 0.75rem;
+    --splash: 1 0 0;
+    --map-ground: 0.93 0.014 78;
+    --map-water: 0.85 0.035 215;
+    --map-road: 0.99 0.002 75;
+    --map-building: 0.83 0.012 220;
+    --map-building-top: 0.95 0.008 215;
+    --map-park: 0.87 0.035 155;
+    --map-route: 0.38 0.073 205;
+    --map-pin: 0.61 0.118 30;
+    --dashboard-gutter: 1rem;
+    --dashboard-map-height: clamp(17rem, 49svh, 22rem);
+    --dashboard-tabbar-height: 4.5rem;
+    --dashboard-control-min-size: 2.75rem;
+    --dashboard-content-gap: 1rem;
+    --transition-smooth: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+    --background: 0.975 0.009 75;
+    --foreground: 0.19 0.025 50;
+    --card: 1 0 0;
+    --card-foreground: 0.19 0.025 50;
+    --popover: 1 0 0;
+    --popover-foreground: 0.19 0.025 50;
+
+    --primary: 0.38 0.073 205;
+    --primary-foreground: 0.99 0.002 75;
+
+    --secondary: 0.935 0.014 75;
+    --secondary-foreground: 0.26 0.028 50;
+    --muted: 0.935 0.014 75;
+    --muted-foreground: 0.44 0.025 50;
+
+    --accent: 0.61 0.118 30;
+    --accent-foreground: 0.17 0.02 50;
+
+    --destructive: 0.49 0.17 25;
+    --destructive-foreground: 0.99 0.002 75;
+    --success: 0.44 0.09 158;
+    --warning: 0.55 0.12 70;
+
+    --border: 0.87 0.017 75;
+    --input: 0.84 0.018 75;
+    --ring: 0.38 0.073 205;
+
+    --chart-1: 0.38 0.073 205;
+    --chart-2: 0.61 0.118 30;
+    --chart-3: 0.57 0.085 165;
+    --chart-4: 0.7 0.09 80;
+    --chart-5: 0.48 0.09 265;
+
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.19 0.025 50;
+    --sidebar-primary: 0.38 0.073 205;
+    --sidebar-primary-foreground: 0.99 0.002 75;
+    --sidebar-accent: 0.935 0.014 75;
+    --sidebar-accent-foreground: 0.26 0.028 50;
+    --sidebar-border: 0.87 0.017 75;
+    --sidebar-ring: 0.38 0.073 205;
+  }
+
+  .dark {
+    --map-ground: 0.25 0.017 215;
+    --map-water: 0.3 0.038 215;
+    --map-road: 0.39 0.012 215;
+    --map-building: 0.32 0.016 220;
+    --map-building-top: 0.44 0.014 215;
+    --map-park: 0.31 0.035 155;
+    --map-route: 0.77 0.075 205;
+    --map-pin: 0.76 0.105 35;
+    --background: 0.16 0.015 60;
+    --foreground: 0.94 0.01 75;
+    --card: 0.21 0.017 60;
+    --card-foreground: 0.94 0.01 75;
+    --popover: 0.23 0.017 60;
+    --popover-foreground: 0.94 0.01 75;
+
+    --primary: 0.77 0.075 205;
+    --primary-foreground: 0.13 0.018 205;
+
+    --secondary: 0.27 0.02 60;
+    --secondary-foreground: 0.91 0.01 75;
+    --muted: 0.27 0.02 60;
+    --muted-foreground: 0.73 0.018 75;
+
+    --accent: 0.76 0.105 35;
+    --accent-foreground: 0.16 0.015 60;
+
+    --destructive: 0.74 0.135 25;
+    --destructive-foreground: 0.16 0.015 60;
+    --success: 0.75 0.1 158;
+    --warning: 0.78 0.12 70;
+
+    --border: 0.36 0.019 60;
+    --input: 0.4 0.019 60;
+    --ring: 0.77 0.075 205;
+
+    --chart-1: 0.77 0.075 205;
+    --chart-2: 0.76 0.105 35;
+    --chart-3: 0.75 0.1 158;
+    --chart-4: 0.78 0.12 70;
+    --chart-5: 0.73 0.1 265;
+
+    --sidebar: 0.21 0.017 60;
+    --sidebar-foreground: 0.94 0.01 75;
+    --sidebar-primary: 0.77 0.075 205;
+    --sidebar-primary-foreground: 0.13 0.018 205;
+    --sidebar-accent: 0.27 0.02 60;
+    --sidebar-accent-foreground: 0.91 0.01 75;
+    --sidebar-border: 0.36 0.019 60;
+    --sidebar-ring: 0.77 0.075 205;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .bg-splash {
+    background-color: oklch(var(--splash));
+  }
+  .bg-map-ground {
+    background-color: oklch(var(--map-ground));
+  }
+  .bg-map-water {
+    background-color: oklch(var(--map-water));
+  }
+  .bg-map-road {
+    background-color: oklch(var(--map-road));
+  }
+  .bg-map-building {
+    background-color: oklch(var(--map-building));
+  }
+  .bg-map-building-top {
+    background-color: oklch(var(--map-building-top));
+  }
+  .bg-map-park {
+    background-color: oklch(var(--map-park));
+  }
+  .text-map-route {
+    color: oklch(var(--map-route));
+  }
+  .bg-map-pin {
+    background-color: oklch(var(--map-pin));
+  }
+  .dashboard-gutter {
+    padding-left: max(var(--dashboard-gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--dashboard-gutter), env(safe-area-inset-right, 0px));
+  }
+  .dashboard-map-height {
+    min-height: var(--dashboard-map-height);
+  }
+  .dashboard-main-safe {
+    min-width: 0;
+    padding-bottom: calc(
+      var(--dashboard-tabbar-height) +
+      env(safe-area-inset-bottom, 0px) +
+      var(--dashboard-content-gap)
+    );
+  }
+  .dashboard-tabbar-safe {
+    min-height: calc(
+      var(--dashboard-tabbar-height) +
+      env(safe-area-inset-bottom, 0px)
+    );
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .dashboard-tab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dashboard-tab-grid > * {
+    min-width: 0;
+    min-height: var(--dashboard-control-min-size);
+  }
+  .dashboard-touch-target {
+    min-width: var(--dashboard-control-min-size);
+    min-height: var(--dashboard-control-min-size);
+  }
+  .dashboard-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .dashboard-wrap-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-scroll-strip {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: var(--dashboard-gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dashboard-scroll-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .shadow-map-overlay {
+    box-shadow: 0 2px 10px oklch(0.19 0.025 50 / 0.08), 0 12px 32px
+      oklch(0.19 0.025 50 / 0.06);
+  }
+  .animate-rabbit-hop {
+    animation: rabbit-hop 1.15s cubic-bezier(0.34, 0, 0.26, 1) infinite;
+    transform-origin: center bottom;
+  }
+  .animate-view-in {
+    animation: view-in 0.48s ease-out both;
+  }
+  @keyframes rabbit-hop {
+    0%,
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+    42% {
+      transform: translateY(-15px) scale(0.98, 1.02);
+    }
+    58% {
+      transform: translateY(-15px) scale(0.98, 1.02);
+    }
+  }
+  @keyframes view-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-rabbit-hop,
+    .animate-view-in {
+      animation: none;
+    }
+    .transition-smooth {
+      transition: none;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --dashboard-gutter: 2rem;
+    --dashboard-map-height: clamp(24rem, 52vh, 32rem);
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "overview": "A neighborhood vendor discovery app with map-based browsing, favorites and saved routes, where sign-in is verified with a six-digit code sent by email or text message.",
+  "features": [
+    "Sign in with a six-digit verification code",
+    "Receive the sign-in code by email or by text message",
+    "Optional phone number for code delivery",
+    "Browse nearby vendors on a map",
+    "Save favorites and build routes",
+    "Profile showing verified email and phone"
+  ],
+  "category": "local-discovery",
+  "tags": [
+    "map",
+    "local",
+    "vendors",
+    "sign-in",
+    "verification"
+  ],
+  "last_updated": "2026-12-04T15:56:47.404Z"
+}

@@ -1,0 +1,268 @@
+// Version: 4.0.0
+type AccessControlState__204832294 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__708614415<Principal, UserRole__256279894>
+  };
+type Challenge__237331961 =
+  {
+    codeDigest : Blob;
+    codeSalt : Blob;
+    deliveryPending : Bool;
+    email : Text;
+    failedAttempts : Nat;
+    issuedAt : Int;
+    name : Text
+  };
+type Challenge__446189107 =
+  {
+    channel : DeliveryChannel__277777558;
+    codeDigest : Blob;
+    codeSalt : Blob;
+    deliveryPending : Bool;
+    email : Text;
+    failedAttempts : Nat;
+    issuedAt : Timestamp__301639476;
+    name : Text;
+    phone : ?Text
+  };
+type Challenge__746550074 =
+  {
+    codeDigest : Blob;
+    codeSalt : Blob;
+    deliveryPending : Bool;
+    email : Text;
+    failedAttempts : Nat;
+    issuedAt : Int;
+    name : Text
+  };
+type Challenge__951381469 =
+  {
+    channel : DeliveryChannel__818193605;
+    codeDigest : Blob;
+    codeSalt : Blob;
+    deliveryPending : Bool;
+    email : Text;
+    failedAttempts : Nat;
+    issuedAt : Int;
+    name : Text;
+    phone : ?Text
+  };
+type CoordinateE6__1050749364 = Int;
+type DashboardState__741431096 =
+  {
+    hunters : Map__708614415<Principal, HunterState__935247373>;
+    vendors : Map__708614415<Text, Vendor__224268363>
+  };
+type DashboardState__929133538 =
+  {
+    hunters : Map__708614415<Principal, HunterState__206401446>;
+    vendors : Map__708614415<Text, Vendor__822856767>
+  };
+type Data__26836670<T> = {var count : Nat__402453670; elements : [var ?T]};
+type Data__788600287<K, V> =
+  {var count : Nat__402453670; kvs : [var ?(K, V)]};
+type DeliveryChannel__277777558 = {#email; #sms};
+type DeliveryChannel__818193605 = {#email; #sms};
+type HunterState__206401446 =
+  {favoriteIds : [Text]; recentIds : [Text]; routeIds : [Text]};
+type HunterState__908162670 =
+  {
+    favoriteIds : [VendorId__100918361];
+    recentIds : [VendorId__100918361];
+    routeIds : [VendorId__100918361]
+  };
+type HunterState__935247373 =
+  {favoriteIds : [Text]; recentIds : [Text]; routeIds : [Text]};
+type Int__521060532 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__490304972<K, V> =
+  {children : [var ?Node__431649168<K, V>]; data : Data__788600287<K, V>};
+type Internal__761035883<T> =
+  {children : [var ?Node__618883238<T>]; data : Data__26836670<T>};
+type Leaf__230697251<T> = {data : Data__26836670<T>};
+type Leaf__980843946<K, V> = {data : Data__788600287<K, V>};
+type Location__228323146 = {latitudeE6 : Int; longitudeE6 : Int};
+type Location__462217510 =
+  {
+    latitudeE6 : CoordinateE6__1050749364;
+    longitudeE6 : CoordinateE6__1050749364
+  };
+type Location__825234020 = {latitudeE6 : Int; longitudeE6 : Int};
+type Map__708614415<K, V> = Map__971250969<K, V>;
+type Map__89396485<K, V> =
+  {var root : Node__431649168<K, V>; var size : Nat__402453670};
+type Map__971250969<K, V> = Map__89396485<K, V>;
+type Nat__402453670 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__116322661 =
+  {
+    accessControlState : AccessControlState__204832294;
+    dashboardState : DashboardState__741431096;
+    onboardingState : OnboardingState__570689768;
+    twilioConfig : TwilioConfig__446651358;
+    verificationTokens : State__548007775;
+    verifiedEmails : State__344192770
+  };
+type NewActor__116388240 =
+  {
+    accessControlState : AccessControlState__204832294;
+    dashboardState : DashboardState__929133538;
+    onboardingState : OnboardingState__490444057;
+    verificationTokens : State__548007775;
+    verifiedEmails : State__344192770
+  };
+type NewActor__769816496 =
+  {
+    accessControlState : AccessControlState__204832294;
+    onboardingState : State__718531379;
+    verificationTokens : State__548007775;
+    verifiedEmails : State__344192770
+  };
+type Node__431649168<K, V> =
+  {#internal : Internal__490304972<K, V>; #leaf : Leaf__980843946<K, V>};
+type Node__618883238<T> =
+  {#internal : Internal__761035883<T>; #leaf : Leaf__230697251<T>};
+type OldActor__152252863 =
+  {
+    accessControlState : AccessControlState__204832294;
+    onboardingState : OnboardingState__490444057;
+    verificationTokens : State__548007775;
+    verifiedEmails : State__344192770
+  };
+type OldActor__189016288 =
+  {
+    accessControlState : AccessControlState__204832294;
+    dashboardState : DashboardState__741431096;
+    onboardingState : OldOnboardingState__386634938;
+    verificationTokens : State__548007775;
+    verifiedEmails : State__344192770
+  };
+type OldActor__512397517 = {};
+type OldChallenge__950107032 =
+  {
+    codeDigest : Blob;
+    codeSalt : Blob;
+    deliveryPending : Bool;
+    email : Text;
+    failedAttempts : Nat;
+    issuedAt : Int;
+    name : Text
+  };
+type OldOnboardingState__386634938 =
+  {
+    challenges : Map__708614415<Principal, OldChallenge__950107032>;
+    emailOwners : Map__708614415<Text, Principal>;
+    profiles : Map__708614415<Principal, OldProfile__721991743>
+  };
+type OldProfile__721991743 = {email : Text; name : Text; verifiedAt : Int};
+type OnboardingState__490444057 =
+  {
+    challenges : Map__708614415<Principal, Challenge__237331961>;
+    emailOwners : Map__708614415<Text, Principal>;
+    profiles : Map__708614415<Principal, Profile__235048703>
+  };
+type OnboardingState__570689768 =
+  {
+    challenges : Map__708614415<Principal, Challenge__951381469>;
+    emailOwners : Map__708614415<Text, Principal>;
+    profiles : Map__708614415<Principal, Profile__1000815570>
+  };
+type Pending__301187763 = {createdAt : Time__332864945; email : Text};
+type Profile__1000815570 =
+  {email : Text; name : Text; phone : ?Text; verifiedAt : Int};
+type Profile__235048703 = {email : Text; name : Text; verifiedAt : Int};
+type Profile__529753200 = {email : Text; name : Text; verifiedAt : Int};
+type Profile__921047021 =
+  {
+    email : Text;
+    name : Text;
+    phone : ?Text;
+    verifiedAt : Timestamp__301639476
+  };
+type Set__125771042<T> =
+  {var root : Node__618883238<T>; var size : Nat__402453670};
+type Set__414064950<T> = Set__125771042<T>;
+type State__344192770 = {verifiedEmails : Set__414064950<Text>};
+type State__548007775 = {tokens : Map__708614415<Text, Pending__301187763>};
+type State__718531379 =
+  {
+    challenges : Map__708614415<Principal, Challenge__746550074>;
+    emailOwners : Map__708614415<Text, Principal>;
+    profiles : Map__708614415<Principal, Profile__529753200>
+  };
+type Time__332864945 = Time__862494014;
+type Time__862494014 = Int__521060532;
+type Timestamp__301639476 = Int;
+type TwilioConfig__446651358 =
+  {
+    var accountSid : Text;
+    var fromNumber : Text;
+    var keySecret : Text;
+    var keySid : Text
+  };
+type UserRole__256279894 = {#admin; #guest; #user};
+type VendorId__100918361 = Text;
+type Vendor__224268363 =
+  {
+    active : Bool;
+    category : Text;
+    description : Text;
+    id : Text;
+    isSample : Bool;
+    location : Location__825234020;
+    name : Text
+  };
+type Vendor__702115053 =
+  {
+    active : Bool;
+    category : Text;
+    description : Text;
+    id : VendorId__100918361;
+    isSample : Bool;
+    location : Location__462217510;
+    name : Text
+  };
+type Vendor__822856767 =
+  {
+    active : Bool;
+    category : Text;
+    description : Text;
+    id : Text;
+    isSample : Bool;
+    location : Location__228323146;
+    name : Text
+  };
+{
+  "00000000_000000" : OldActor__512397517 -> NewActor__769816496;
+  "20261023_000000" : (old : OldActor__152252863) -> NewActor__116388240;
+  "20261204_000000" : (old : OldActor__189016288) -> NewActor__116322661
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__708614415<Principal, UserRole__256279894>
+    };
+  stable dashboardState :
+    {
+      hunters : Map__708614415<Principal, HunterState__908162670>;
+      vendors : Map__708614415<VendorId__100918361, Vendor__702115053>
+    };
+  stable onboardingState :
+    {
+      challenges : Map__708614415<Principal, Challenge__446189107>;
+      emailOwners : Map__708614415<Text, Principal>;
+      profiles : Map__708614415<Principal, Profile__921047021>
+    };
+  stable twilioConfig :
+    {
+      var accountSid : Text;
+      var fromNumber : Text;
+      var keySecret : Text;
+      var keySid : Text
+    };
+  stable verificationTokens :
+    {tokens : Map__708614415<Text, Pending__301187763>};
+  stable verifiedEmails : {verifiedEmails : Set__414064950<Text>}
+};
